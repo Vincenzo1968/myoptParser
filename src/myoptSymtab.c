@@ -2,7 +2,7 @@
    Copyright (C) 2013 Vincenzo Lo Cicero
 
    Author: Vincenzo Lo Cicero.
-   e-mail: vincenzo.locicero@libero.it
+   e-mail: vincenzolocicero68@gmail.com
     
    Special thanks to Francesco Baro <e-mail: francesco.baro@libero.it >
    for code review and bug fixing.
@@ -385,8 +385,8 @@ int32_t myopt_AddGroup(myopt_Parser_t parser, const char *strDescription, bool b
 	if ( strDescription == NULL || strlen(strDescription) == 0 )
 		sprintf(parser->arrayGroups[parser->countGroups].strDescription, parser->aLang[LANG_006], parser->countGroups);
 	else
-		strncpy(parser->arrayGroups[parser->countGroups].strDescription, strDescription, MAX_LEN_STR + 1);
-
+		snprintf(parser->arrayGroups[parser->countGroups].strDescription, sizeof(parser->arrayGroups[parser->countGroups].strDescription), "%s", strDescription);
+		
 	parser->arrayGroups[parser->countGroups].bMutuallyExclusive = bMutuallyExclusive;	
 	parser->arrayGroups[parser->countGroups].bRequired = bRequired;
 		
@@ -503,15 +503,15 @@ bool myopt_AddOption(myopt_Parser_t parser,
 		}
 		else
 		{
-			strncpy(parser->arrayOptArgs[parser->countOptArgs].longName, longName, MAX_LEN_STR + 1);
+			snprintf(parser->arrayOptArgs[parser->countOptArgs].longName, sizeof(parser->arrayOptArgs[parser->countOptArgs].longName), "%s", longName);
 		}
 	}
 		
 	if ( strDescription == NULL )
 		parser->arrayOptArgs[parser->countOptArgs].strDescription[0] = '\0';
 	else
-		strncpy(parser->arrayOptArgs[parser->countOptArgs].strDescription, strDescription, MAX_LEN_STR + 1);
-	
+		snprintf(parser->arrayOptArgs[parser->countOptArgs].strDescription, sizeof(parser->arrayOptArgs[parser->countOptArgs].strDescription), "%s", strDescription);	
+         
 	if ( parser->arrayGroups[idGroup].bMutuallyExclusive )
 		parser->arrayOptArgs[parser->countOptArgs].bRequired = false;
 	else
@@ -537,7 +537,7 @@ bool myopt_AddOption(myopt_Parser_t parser,
 		parser->arrayOptArgs[parser->countOptArgs].strTypes[0] = '\0';
 	else
 	{
-		strncpy(str, strTypes, MAX_LEN_STR + 1);
+		snprintf(str, sizeof(str), "%s", strTypes); //strncpy(str, strTypes, MAX_LEN_STR + 1);
 		myopt_NormalizeStringTypes(str);
 		strncpy(parser->arrayOptArgs[parser->countOptArgs].strTypes, str, MAX_LEN_STR + 1);
 	}
@@ -629,7 +629,7 @@ bool myopt_SetPositionalArgsParams(myopt_Parser_t parser, const char *strName, i
 	if ( strName == NULL || strlen(strName) == 0 )
 		strncpy(parser->strPosArgsName, "POS_ARG", MAX_LEN_STR + 1);
 	else
-		strncpy(parser->strPosArgsName, strName, MAX_LEN_STR + 1);
+		snprintf(parser->strPosArgsName, sizeof(parser->strPosArgsName), "%s", strName); // strncpy(parser->strPosArgsName, strName, MAX_LEN_STR + 1);
 		
 	if ( nArgsMin < 0 )
 		nArgsMin = 0;
@@ -644,7 +644,7 @@ bool myopt_SetPositionalArgsParams(myopt_Parser_t parser, const char *strName, i
 		parser->strPosTypes[0] = '\0';
 	else
 	{
-		strncpy(str, strTypes, MAX_LEN_STR + 1);
+		snprintf(str, sizeof(str), "%s", strTypes); // strncpy(str, strTypes, MAX_LEN_STR + 1);
 		myopt_NormalizeStringTypes(str);
 		strncpy(parser->strPosTypes, str, MAX_LEN_STR + 1);
 	}
@@ -924,12 +924,10 @@ myopt_ArgsList* myopt_ArgsListNewNode(myopt_ArgsList *Elem)
 
 	if( n == NULL )
 		return NULL;
+		
 
 	n->arg.Type = Elem->arg.Type;
-	if ( Elem->arg.strValue == NULL )
-		n->arg.strValue[0] = '\0';
-	else
-		strncpy(n->arg.strValue, Elem->arg.strValue, MAX_LEN_STR + 1);
+	snprintf(n->arg.strValue, sizeof(n->arg.strValue), "%s", Elem->arg.strValue);
 	n->arg.intValue = Elem->arg.intValue;
 	n->arg.floatValue = Elem->arg.floatValue;
 	n->next = NULL;

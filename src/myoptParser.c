@@ -2,7 +2,7 @@
    Copyright (C) 2013 Vincenzo Lo Cicero
 
    Author: Vincenzo Lo Cicero.
-   e-mail: vincenzo.locicero@libero.it
+   e-mail: vincenzolocicero68@gmail.com
        
    Special thanks to Francesco Baro <e-mail: francesco.baro@libero.it >
    for code review and bug fixing.
@@ -22,7 +22,7 @@
    You should have received a copy of the GNU General Public License
    along with myoptParserLib.  If not, see <http://www.gnu.org/licenses/>.
 */
-
+#define _POSIX_C_SOURCE 200809L
 #include "myoptLexer.h"
 #include "myoptSymtab.h"
 #include "myoptParser.h"
@@ -78,7 +78,8 @@ int myopt_ParseArray(myopt_Parser_t parser, int argc, char* argv[])
 	int bSpace;
 	
 #ifdef __linux__
-	strncpy(parser->strExeName, argv[0], MAX_LEN_STR + 1);
+	//strncpy(parser->strExeName, argv[0], MAX_LEN_STR + 1);
+	snprintf(parser->strExeName, sizeof(parser->strExeName), "%s", argv[0]);
 #else
 	char strExeName[256];
 	myopt_ExtractFileName(argv[0], strExeName);
@@ -137,7 +138,7 @@ int myopt_Parse(myopt_Parser_t parser, const char *strInput)
 {
 	char strError[ARRAY_LANG_LEN_ROW + 1];
 	int ret = 1;
-	int len;
+	// int len;
 	int x, y;	
 	myopt_ArgsList* pArgsList = NULL;
 	char strOptionName[1024];
@@ -150,13 +151,15 @@ int myopt_Parse(myopt_Parser_t parser, const char *strInput)
 		return 0;
 		
 	if ( parser->strInput == NULL )
-	{		
-		len = strnlen(strInput, MAX_LEN_STR);
-		parser->strInput = (char*)malloc(sizeof(char) * len + 1);
+	{
+		size_t inLen = strlen(strInput);
+		if (inLen > MAX_LEN_STR) inLen = MAX_LEN_STR;
+		parser->strInput = (char *)malloc(inLen + 1);
 		if ( !(parser->strInput ) )
 			return 0;
-		strncpy(parser->strInput, strInput, len);
-	}	
+		memcpy(parser->strInput, strInput, inLen);
+		parser->strInput[inLen] = '\0';
+	}
 				
 	md.m_Parser = parser;
 		
@@ -400,7 +403,7 @@ int myopt_ArgList(myopt_ParserData *pd)
 				while ( pd->m_Token.Type == T_POSITIONAL )
 				{
 					argument.arg.Type = T_STRING;
-					strncpy(argument.arg.strValue, pd->m_Token.str, strlen(pd->m_Token.str) + 1);
+					snprintf(argument.arg.strValue, sizeof(argument.arg.strValue), "%s", pd->m_Token.str); // strncpy(argument.arg.strValue, pd->m_Token.str, strlen(pd->m_Token.str) + 1);
 					argument.arg.intValue = 0;
 					argument.arg.floatValue = 0;
 					pArgsList = myopt_ArgsListAppend(&argument, pArgsList);
@@ -445,7 +448,7 @@ int myopt_ArgList(myopt_ParserData *pd)
 					else
 					{
 						argument.arg.Type = T_STRING;
-						strncpy(argument.arg.strValue, pd->m_Token.str, strlen(pd->m_Token.str) + 1);
+						snprintf(argument.arg.strValue, sizeof(argument.arg.strValue), "%s", pd->m_Token.str); // strncpy(argument.arg.strValue, pd->m_Token.str, strlen(pd->m_Token.str) + 1);
 						argument.arg.intValue = 0;
 						argument.arg.floatValue = 0;
 						
@@ -491,8 +494,7 @@ int myopt_ArgList(myopt_ParserData *pd)
 				}					
 			}
 			pd->m_Parser->arrayPosArgs[pd->m_Parser->countPosArgs].Type = T_STRING;
-			/* printf("\n\npd->m_Token.str: %d %s\n\n", pd->m_Token.str); */
-			strncpy(pd->m_Parser->arrayPosArgs[pd->m_Parser->countPosArgs].strValue, pd->m_Token.str, strlen(pd->m_Token.str) + 1);
+			snprintf(pd->m_Parser->arrayPosArgs[pd->m_Parser->countPosArgs].strValue, sizeof(pd->m_Parser->arrayPosArgs[pd->m_Parser->countPosArgs].strValue), "%s", pd->m_Token.str); // strncpy(pd->m_Parser->arrayPosArgs[pd->m_Parser->countPosArgs].strValue, pd->m_Token.str, strlen(pd->m_Token.str) + 1);
 			pd->m_Parser->arrayPosArgs[pd->m_Parser->countPosArgs].intValue = 0;
 			pd->m_Parser->arrayPosArgs[pd->m_Parser->countPosArgs].floatValue = 0;
 			pd->m_Parser->countPosArgs++;
@@ -674,8 +676,8 @@ int myopt_CheckTypes(myopt_ParserData *pd, myopt_Argument arrayArgs[], int32_t c
 	char strError[ARRAY_LANG_LEN_ROW + 1];	
 	int x;
 	int type1, type2;
-	char strType1[MAX_LEN_STR];
-	char strType2[MAX_LEN_STR];	
+	char strType1[MAX_LEN_STR + 1];
+	char strType2[MAX_LEN_STR + 1];
 	int len, nNextPos;
 	int ret = 1;
 	
@@ -693,27 +695,27 @@ int myopt_CheckTypes(myopt_ParserData *pd, myopt_Argument arrayArgs[], int32_t c
 		switch ( type1 )
 		{
 			case T_STRING:
-				strncpy(strType1, "string", MAX_LEN_STR + 1);
+				snprintf(strType1, sizeof(strType1), "string");
 				break;
 			case T_INT:
-				strncpy(strType1, "int", MAX_LEN_STR + 1);			
+				snprintf(strType1, sizeof(strType1), "int");
 				break;
 			case T_FLOAT:
-				strncpy(strType1, "float", MAX_LEN_STR + 1);
-				break;				
+				snprintf(strType1, sizeof(strType1), "float");
+				break;
 		}
 
 		switch ( type2 )
 		{
 			case T_STRING:
-				strncpy(strType2, "string", MAX_LEN_STR + 1);
+				snprintf(strType2, sizeof(strType2), "string");
 				break;
 			case T_INT:
-				strncpy(strType2, "int", MAX_LEN_STR + 1);			
+				snprintf(strType2, sizeof(strType2), "int");
 				break;
 			case T_FLOAT:
-				strncpy(strType2, "float", MAX_LEN_STR + 1);
-				break;				
+				snprintf(strType2, sizeof(strType2), "float");
+				break;
 		}
 		
 		if ( type1 != type2 )

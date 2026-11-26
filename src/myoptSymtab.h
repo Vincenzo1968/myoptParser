@@ -2,7 +2,7 @@
    Copyright (C) 2013 Vincenzo Lo Cicero
 
    Author: Vincenzo Lo Cicero.
-   e-mail: vincenzo.locicero@libero.it
+   e-mail: vincenzolocicero68@gmail.com
       
    Special thanks to Francesco Baro <e-mail: francesco.baro@libero.it >
    for code review and bug fixing.
