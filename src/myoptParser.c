@@ -327,23 +327,10 @@ int myopt_ArgList(myopt_ParserData *pd)
 {
 	char strError[ARRAY_LANG_LEN_ROW + 1];	
 	char strOption[MAX_LEN_STR + 1];
-	/*char *strOption = NULL;*/
 	int countEndOptions = 0;
 	int x, y;
 	myopt_ArgsList* pArgsList = NULL;
 	myopt_ArgsList argument;
-	/*
-	int len;
-	
-	len = strlen(pd->m_Token.str);
-	
-	strOption = (char*)malloc(sizeof(char) * len + 1);
-	if ( !strOption )
-	{
-		printf("Errore myopt_ArgList: memoria insufficiente.\n");
-		return 0;
-	}
-	*/
 	
 	while ( pd->m_Token.Type == T_SHORT ||
 			pd->m_Token.Type == T_LONG ||
@@ -354,10 +341,6 @@ int myopt_ArgList(myopt_ParserData *pd)
 		my_continue:
 		if ( pd->m_Token.Type == T_EOL )
 		{
-			/*
-			free(strOption);
-			strOption = NULL;
-			*/
 			return 1;
 		}
 		switch( pd->m_Token.Type )
@@ -375,10 +358,6 @@ int myopt_ArgList(myopt_ParserData *pd)
 			}
 			if ( x < 0 )
 			{
-				/*
-				free(strOption);
-				strOption = NULL;
-				*/
 				return 0;
 			}
 			pd->m_Parser->arrayOptArgs[x].countOccurrences++;
@@ -403,7 +382,7 @@ int myopt_ArgList(myopt_ParserData *pd)
 				while ( pd->m_Token.Type == T_POSITIONAL )
 				{
 					argument.arg.Type = T_STRING;
-					snprintf(argument.arg.strValue, sizeof(argument.arg.strValue), "%s", pd->m_Token.str); // strncpy(argument.arg.strValue, pd->m_Token.str, strlen(pd->m_Token.str) + 1);
+					snprintf(argument.arg.strValue, sizeof(argument.arg.strValue), "%s", pd->m_Token.str);
 					argument.arg.intValue = 0;
 					argument.arg.floatValue = 0;
 					pArgsList = myopt_ArgsListAppend(&argument, pArgsList);
@@ -411,10 +390,6 @@ int myopt_ArgList(myopt_ParserData *pd)
 					{
 						strncat(pd->m_Parser->strInternalErrors, pd->m_Parser->aLang[LANG_001], STR_ERRORS_SIZE + 1);
 						pd->m_Parser->countInternalErrors++;
-						/*
-						free(strOption);
-						strOption = NULL;
-						*/
 						return 0;
 					}
 					pd->m_Parser->arrayOptArgs[x].countArgs++;
@@ -426,10 +401,6 @@ int myopt_ArgList(myopt_ParserData *pd)
 					strncat(pd->m_Parser->strErrors, strError, STR_ERRORS_SIZE + 1);
 					myopt_ArgsListFree(pArgsList);
 					pd->m_Parser->arrayOptArgs[x].listArgs = pArgsList = NULL;
-					/*
-					free(strOption);
-					strOption = NULL;
-					*/
 					return 0;
 				}
 				pd->m_Parser->arrayOptArgs[x].listArgs = pArgsList;
@@ -448,7 +419,7 @@ int myopt_ArgList(myopt_ParserData *pd)
 					else
 					{
 						argument.arg.Type = T_STRING;
-						snprintf(argument.arg.strValue, sizeof(argument.arg.strValue), "%s", pd->m_Token.str); // strncpy(argument.arg.strValue, pd->m_Token.str, strlen(pd->m_Token.str) + 1);
+						snprintf(argument.arg.strValue, sizeof(argument.arg.strValue), "%s", pd->m_Token.str);
 						argument.arg.intValue = 0;
 						argument.arg.floatValue = 0;
 						
@@ -457,10 +428,6 @@ int myopt_ArgList(myopt_ParserData *pd)
 						{
 							strncat(pd->m_Parser->strInternalErrors, pd->m_Parser->aLang[LANG_001], STR_ERRORS_SIZE + 1);
 							pd->m_Parser->countInternalErrors++;
-							/*
-							free(strOption);
-							strOption = NULL;
-							*/
 							return 0;
 						}
 						pd->m_Parser->arrayOptArgs[x].countArgs++;												
@@ -479,10 +446,6 @@ int myopt_ArgList(myopt_ParserData *pd)
 				{
 					strncat(pd->m_Parser->strInternalErrors, pd->m_Parser->aLang[LANG_001], STR_ERRORS_SIZE + 1);
 					pd->m_Parser->countInternalErrors++;
-					/*
-					free(strOption);
-					strOption = NULL;
-					*/
 					return 0;					
 				}
 				for ( x = pd->m_Parser->countPosArgs; x < pd->m_Parser->countPosArgs + MAX_OPTS; x++)
@@ -504,35 +467,18 @@ int myopt_ArgList(myopt_ParserData *pd)
 			if ( countEndOptions > 1 )
 			{
 				strncat(pd->m_Parser->strErrors, pd->m_Parser->aLang[LANG_040], STR_ERRORS_SIZE + 1);
-				/*
-				free(strOption);
-				strOption = NULL;
-				*/
 				return 0;
 			}
 			break;
 		case T_ERROR:
-			/*
-			free(strOption);
-			strOption = NULL;
-			*/
 			return 0;
 		default:
 			strncat(pd->m_Parser->strErrors, pd->m_Parser->aLang[LANG_041], STR_ERRORS_SIZE + 1);
-			/*
-			free(strOption);
-			strOption = NULL;
-			*/
 			return 0;
 		}		
 		
 		myopt_GetNextToken(pd->m_Parser, &(pd->m_Token));
 	}
-
-	/*
-	if ( strOption != NULL )
-		free(strOption);
-	*/
 		
 	return 1;
 }
