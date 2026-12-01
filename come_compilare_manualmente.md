@@ -3,8 +3,8 @@ Se si desidera compilare a mano la libreria senza utilizzare la procedura d'inst
 Per creare la libreria statica:
 -----------------------------
 
-    gcc -c -Wall -W -O2 -std=c99 myoptParser.c myoptLexer.c myoptSymtab.c
-    ar  -r -s libmyoptParser.a myoptParser.o myoptLexer.o myoptSymtab.o
+    gcc -c -Wall -W -O2 -std=c99 vlcoptParser.c vlcoptLexer.c vlcoptSymtab.c
+    ar  -r -s libmyoptParser.a vlcOptionParser.o vlcoptLexer.o vlcoptSymtab.o
 
 Per usare la libreria:
 -------------------

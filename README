@@ -1,37 +1,37 @@
-myoptParser README
+vlcOptionParser README
 ==================
 
 1 - Introduction
 2 - Roadmap
-3 - Building myoptParser 
-4 - Installing myoptParser 
+3 - Building vlcOptionParser 
+4 - Installing vlcOptionParser 
 5 - Building both 32 and 64 bit versions
 
 
 1 - Introduction
 ----------------
-myoptParser is a library to parsing command line arguments.
+vlcOptionParser is a library to parsing command line arguments.
 
 2 - Roadmap
 -----------
 
-3 - Building myoptParser
+3 - Building vlcOptionParser
 ------------------------
-To build myoptParser use the following steps:
+To build vlcOptionParser use the following steps:
 
-   1) Unzip and untar the distribution myoptparser-1.0.tar.gz source tarball:
+   1) Unzip and untar the distribution vlcoptionparser-1.0.tar.gz source tarball:
    
-      $ tar -xvf myoptparser-1.0.tar.gz
-      $ cd myoptParser-x.y
+      $ tar -xvf vlcoptionparser-1.0.tar.gz
+      $ cd vlcOptionParser-x.y
  OR
 
    1) Use a git client to retrieve the source code anonymously from
       the project site. 
 
-      $ git clone https://github.com/Vincenzo1968/myoptParser.git
-      $ cd myoptParser
+      $ git clone https://github.com/Vincenzo1968/vlcOptionParser.git
+      $ cd vlcOptionParser
           
-   2) Run the configure script to create myoptParser Makefiles. If the configure
+   2) Run the configure script to create vlcOptionParser Makefiles. If the configure
       script fails... now you have a problem.
      
       $ ./configure --help          # (for available configuration options)
@@ -48,9 +48,9 @@ To build myoptParser use the following steps:
     
       $ make
           
-4 - Installing myoptParser
+4 - Installing vlcOptionParser
 --------------------------
-To install myoptParser build the install target in the top level Makefile
+To install vlcOptionParser build the install target in the top level Makefile
     
       $ sudo make install
     
@@ -58,17 +58,17 @@ To install myoptParser build the install target in the top level Makefile
 ----------------------------------------
 If you want to compile and install the library in both the 32 and 64-bit, you can proceed as follows:
 
-   1) Unzip and untar the distribution myoptparser-1.0.tar.gz source tarball:
+   1) Unzip and untar the distribution vlcoptionparser-1.0.tar.gz source tarball:
    
-      $ tar -xvf myoptparser-1.0.tar.gz
-      $ cd myoptParser-x.y
+      $ tar -xvf vlcoptionparser-1.0.tar.gz
+      $ cd vlcOptionParser-x.y
  OR
 
    1) Use a git client to retrieve the source code anonymously from
       the project site. 
 
-      $ git clone https://github.com/Vincenzo1968/myoptParser.git
-      $ cd myoptParser
+      $ git clone https://github.com/Vincenzo1968/vlcOptionParser.git
+      $ cd vlcOptionParser
       
    2) Create two directories, called, for example, "build32" and "build64" and starts configure and installation procedures within the newly created folders:
 

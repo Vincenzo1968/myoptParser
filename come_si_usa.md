@@ -1,6 +1,6 @@
-Per usare la libreria bisogna includere il file "myoptParser.h":
+Per usare la libreria bisogna includere il file "vlcoptParser.h":
 
-    #include "myoptParser.h"
+    #include "vlcoptParser.h"
 
 Bisogna inoltre specificare al linker che vogliamo usare la libreria tramite l'opzione -l.
 Per esempio:
@@ -10,10 +10,10 @@ Per esempio:
 Interfaccia Utente
 ------------------
 
-La prima cosa da fare è chiamare la funzione "myopt_InitParser":
+La prima cosa da fare è chiamare la funzione "vlcopt_InitParser":
 
 ```c
-    parser = myopt_InitParser();
+    parser = vlcopt_InitParser();
     if ( !parser )
         return -1;
 ```
@@ -21,40 +21,40 @@ La prima cosa da fare è chiamare la funzione "myopt_InitParser":
 La funzione ritorna un puntatore alla struct "_myopt_Parser_t".
 Tale puntatore va usato come primo argomento in tutte le altre funzioni della libreria ed è, quindi, molto importante verificare che il puntatore ritornato non sia NULL prima di continuare.
 
-Il passo successivo consiste nel chiamare la funzione "myopt_AddGroup":
+Il passo successivo consiste nel chiamare la funzione "vlcopt_AddGroup":
 
 ```c
-    idGroup = myopt_AddGroup(parser, "Group 0", false, false);
+    idGroup = vlcopt_AddGroup(parser, "Group 0", false, false);
 ```
 
 Il prototipo della funzione è il seguente:
 
 ```c
-    int32_t myopt_AddGroup(myopt_Parser_t parser, const char *strDescription, bool bMutuallyExclusive, bool bRequired);
+    int32_t vlcopt_AddGroup(vlcopt_Parser_t parser, const char *strDescription, bool bMutuallyExclusive, bool bRequired);
 ```
 
-Il primo parametro è il puntatore ritornato dalla chiamata a "myopt_InitParser."
+Il primo parametro è il puntatore ritornato dalla chiamata a "vlcopt_InitParser."
 Il parametro "strDescription" è la descrizione del gruppo.
 Il parametro "bMutuallyExclusive" è un valore booleano; bisogna specificare "true" se si vuole che le opzioni del gruppo siano mutualmente esclusive. Se questo parametro è impostato a "true" e l'utente specifica più di un'opzione del gruppo, il parser restituisce un errore.
 Il parametro "bRequired" è un valore booleano: "true" indica che almeno una(e una e soltanto una se "bMutuallyEsclusive è impostato a "true") delle opzioni appartenenti al gruppo deve essere specificata dall'utente sulla linea di comando.
 
-Il passo successivo consiste nell'aggiunta delle opzioni al gruppo creato in precedenza; bisogna usare la funzione "myopt_AddOption".
+Il passo successivo consiste nell'aggiunta delle opzioni al gruppo creato in precedenza; bisogna usare la funzione "vlcopt_AddOption".
 Il prototipo della funzione è il seguente:
 
 ```c
-    bool myopt_AddOption(myopt_Parser_t parser,
+    bool vlcopt_AddOption(vlcopt_Parser_t parser,
                          int32_t idGroup,
                          char shortName,
                          const char *longName,
                          const char *strDescription,
                          bool bRequired,
-                         myopt_MOBEnum eMob,
+                         vlcopt_MOBEnum eMob,
                          int32_t nArgsMin,
                          int32_t nArgsMax,                     
                          const char *strTypes);
 ```
 
-Il parametro "bRequired" viene valutato se e solo se è stato specificato "false" per entrambi i parametri "bMutuallyEsclusive" e "bRequired" nella precedente chiamata alla funzione "myopt_AddGroup".
+Il parametro "bRequired" viene valutato se e solo se è stato specificato "false" per entrambi i parametri "bMutuallyEsclusive" e "bRequired" nella precedente chiamata alla funzione "vlcopt_AddGroup".
 
 Il parametro "eMob" è un tipo enumerativo.
 MOB = Multiple Occurrences Behavior.
@@ -88,11 +88,11 @@ Per esempio, se "nArgsMin" = 3 e "nArgsMax" = 3 e "strTypes" = "string, float", 
 È possibile impostare "strTypes a NULL o alla stringa vuota "". In tal caso gli argomenti saranno considerati tutti di tipo stringa.
 
 Di default il parser accetta zero o più argomenti posizionali, tutti di tipo stringa.
-È possibile modificare questo comportamento chiamando la funzione "myopt_SetPositionalArgsParams".
+È possibile modificare questo comportamento chiamando la funzione "vlcopt_SetPositionalArgsParams".
 Per esempio:
 
 ```c
-    myopt_SetPositionalArgsParams(parser, "POS_ARGS", 0, 3, "string, int, float");
+    vlcopt_SetPositionalArgsParams(parser, "POS_ARGS", 0, 3, "string, int, float");
 ```
 
 Con la precedente chiamata diciamo al parser che deve accettare da zero a tre argomenti posizionali.
@@ -100,13 +100,13 @@ Se l'utente digita più di tre argomenti posizionali, il parser restituisce un e
 Se vogliamo che la nostra applicazione non accetti argomenti posizionali, possiamo effettuare la seguente chiamata:
 
 ```c
-    myopt_SetPositionalArgsParams(parser, "POS_ARGS", 0, 0, "");
+    vlcopt_SetPositionalArgsParams(parser, "POS_ARGS", 0, 0, "");
 ```
 
-Il passo successivo consiste nel chiamare la funzione "myopt_ParseArray":
+Il passo successivo consiste nel chiamare la funzione "vlcopt_ParseArray":
 
 ```c
-    bParse = myopt_ParseArray(parser, argc, argv);
+    bParse = vlcopt_ParseArray(parser, argc, argv);
 	
     if ( parser->countInternalErrors > 0 )
     {
@@ -128,7 +128,7 @@ Se è tutto ok, possiamo procedere con la lettura delle opzioni(e relativi argom
 	{
 		printf(parser->strUsage);
 		printf(parser->strErrors);
-		myopt_FreeParser(parser);
+		vlcopt_FreeParser(parser);
 		return -1;		
 	}
 ```
@@ -140,7 +140,7 @@ Il seguente frammento di codice stampa la lista delle opzioni(e relativi argomen
 	{
 		if ( parser->arrayOptArgs[x].countOccurrences > 0 )
 		{
-			myopt_MakeOptionName(parser->arrayOptArgs[x].shortName, parser->arrayOptArgs[x].longName, strOptionName);
+			vlcopt_MakeOptionName(parser->arrayOptArgs[x].shortName, parser->arrayOptArgs[x].longName, strOptionName);
 			printf("Option '%s' %d occurrences\n", strOptionName, parser->arrayOptArgs[x].countOccurrences);
 			if ( parser->arrayOptArgs[x].countArgs > 0 )
 				printf("   %d arguments for option '%s':\n", parser->arrayOptArgs[x].countArgs, strOptionName);
@@ -188,10 +188,10 @@ Per stampare la lista degli argomenti posizionali:
 	}
 ```
 
-Infine, è necessario chiamare la funzione "myopt_FreeParser" per liberare la memoria allocata dalla chiamata alla funzione "myopt_InitParser":
+Infine, è necessario chiamare la funzione "vlcopt_FreeParser" per liberare la memoria allocata dalla chiamata alla funzione "vlcopt_InitParser":
 
 ```c
-    myopt_FreeParser(parser);
+    vlcopt_FreeParser(parser);
 ```
 
 Un esempio completo:
@@ -205,11 +205,11 @@ Un esempio completo:
 #include <stdbool.h>
 #include <stdint.h>
 
-#include "myoptParser.h"
+#include "vlcoptParser.h"
 
 int main(int argc, char* argv[])
 {
-	myopt_Parser_t parser;
+	vlcopt_Parser_t parser;
 	int x, y;
 	char strOptionName[1024];
 	char strDescr[MAX_LEN_STR + 1];
@@ -217,54 +217,54 @@ int main(int argc, char* argv[])
 	int32_t idOption;
 	bool bParse;
 		
-	parser = myopt_InitParser();
+	parser = vlcopt_InitParser();
 	if ( !parser )
 		return -1;
 
-	idGroup = myopt_AddGroup(parser, "Gruppo 0", false, false);
+	idGroup = vlcopt_AddGroup(parser, "Gruppo 0", false, false);
 	
 	strcpy(strDescr, "Print this message and exit");
-	myopt_AddOption(parser, idGroup, 'h', "help", strDescr, false, MOB_OVERRIDE, 0, 0, "");	
+	vlcopt_AddOption(parser, idGroup, 'h', "help", strDescr, false, MOB_OVERRIDE, 0, 0, "");	
 
 	strcpy(strDescr, "Description option -x");
-	myopt_AddOption(parser, idGroup, 'x', "xlong-prova", strDescr, true, MOB_OVERRIDE, 0, 0, "");
+	vlcopt_AddOption(parser, idGroup, 'x', "xlong-prova", strDescr, true, MOB_OVERRIDE, 0, 0, "");
 	
 	strcpy(strDescr, "Description option -y");	
-	myopt_AddOption(parser, idGroup, 'y', "ylong", strDescr, false, MOB_OVERRIDE, 0, 0, "");
+	vlcopt_AddOption(parser, idGroup, 'y', "ylong", strDescr, false, MOB_OVERRIDE, 0, 0, "");
 	
 	strcpy(strDescr, "Description option -z");	
-	myopt_AddOption(parser, idGroup, 'z', "zlong", strDescr, false, MOB_ERROR, 0, 0, "");
+	vlcopt_AddOption(parser, idGroup, 'z', "zlong", strDescr, false, MOB_ERROR, 0, 0, "");
 
 
-	idGroup = myopt_AddGroup(parser, "Gruppo 1", false, true);
+	idGroup = vlcopt_AddGroup(parser, "Gruppo 1", false, true);
 
 	strcpy(strDescr, "Description option -a");
-	myopt_AddOption(parser, idGroup, 'a', "along", strDescr, false, MOB_OVERRIDE, 1, 1, "string");
+	vlcopt_AddOption(parser, idGroup, 'a', "along", strDescr, false, MOB_OVERRIDE, 1, 1, "string");
 	
 	strcpy(strDescr, "Description option -b");	
-	myopt_AddOption(parser, idGroup, 'b', "blong", strDescr, false, MOB_APPEND, 1, 1, "int");
+	vlcopt_AddOption(parser, idGroup, 'b', "blong", strDescr, false, MOB_APPEND, 1, 1, "int");
 	
 	strcpy(strDescr, "Description option -c");	
-	myopt_AddOption(parser, idGroup, 'c', "clong", strDescr, false, MOB_APPEND, 1, 1, "float");
+	vlcopt_AddOption(parser, idGroup, 'c', "clong", strDescr, false, MOB_APPEND, 1, 1, "float");
 	
 	
-	idGroup = myopt_AddGroup(parser, "Gruppo 2", true, true);
+	idGroup = vlcopt_AddGroup(parser, "Gruppo 2", true, true);
 	
 	strcpy(strDescr, "Description option -d");	
-	myopt_AddOption(parser, idGroup, 'd', "dlong", strDescr, false, MOB_OVERRIDE, 1, 1, "string");
+	vlcopt_AddOption(parser, idGroup, 'd', "dlong", strDescr, false, MOB_OVERRIDE, 1, 1, "string");
 	
 	strcpy(strDescr, "Description option -e");	
-	myopt_AddOption(parser, idGroup, 'e', "elong", strDescr, false, MOB_ERROR, 0, OR_MORE, "string");
+	vlcopt_AddOption(parser, idGroup, 'e', "elong", strDescr, false, MOB_ERROR, 0, OR_MORE, "string");
 	
 	strcpy(strDescr, "Description option -f");	
-	myopt_AddOption(parser, idGroup, 'f', "flong", strDescr, false, MOB_ERROR, 1, OR_MORE, "string");
+	vlcopt_AddOption(parser, idGroup, 'f', "flong", strDescr, false, MOB_ERROR, 1, OR_MORE, "string");
 	
 	strcpy(strDescr, "Description option -g");	
-	myopt_AddOption(parser, idGroup, 'g', "glong", strDescr, false, MOB_ERROR, 3, OR_MORE, "string, int, float");
+	vlcopt_AddOption(parser, idGroup, 'g', "glong", strDescr, false, MOB_ERROR, 3, OR_MORE, "string, int, float");
 	
-	myopt_SetPositionalArgsParams(parser, "POS_ARGS", 0, OR_MORE, "string, int, float, string, string");
+	vlcopt_SetPositionalArgsParams(parser, "POS_ARGS", 0, OR_MORE, "string, int, float, string, string");
 		
-	bParse = myopt_ParseArray(parser, argc, argv);
+	bParse = vlcopt_ParseArray(parser, argc, argv);
 	
 	if ( parser->countInternalErrors > 0 )
 	{
@@ -273,12 +273,12 @@ int main(int argc, char* argv[])
 		return -1;
 	}		
 	
-	//idOption = myopt_LookupShort(parser, 'h');
-	idOption = myopt_LookupLong(parser, "help");
+	//idOption = vlcopt_LookupShort(parser, 'h');
+	idOption = vlcopt_LookupLong(parser, "help");
 	if ( idOption >= 0 && parser->arrayOptArgs[idOption].countOccurrences > 0 )
 	{
 		printf(parser->strUsage);
-		myopt_FreeParser(parser);
+		vlcopt_FreeParser(parser);
 		return 0;
 	}	
 	
@@ -286,7 +286,7 @@ int main(int argc, char* argv[])
 	{
 		printf(parser->strUsage);
 		printf(parser->strErrors);
-		myopt_FreeParser(parser);
+		vlcopt_FreeParser(parser);
 		return -1;		
 	}
 		
@@ -294,7 +294,7 @@ int main(int argc, char* argv[])
 	{
 		if ( parser->arrayOptArgs[x].countOccurrences > 0 )
 		{
-			myopt_MakeOptionName(parser->arrayOptArgs[x].shortName, parser->arrayOptArgs[x].longName, strOptionName);
+			vlcopt_MakeOptionName(parser->arrayOptArgs[x].shortName, parser->arrayOptArgs[x].longName, strOptionName);
 			printf("Option '%s' %d occurrences\n", strOptionName, parser->arrayOptArgs[x].countOccurrences);
 			if ( parser->arrayOptArgs[x].countArgs > 0 )
 				printf("   %d arguments for option '%s':\n", parser->arrayOptArgs[x].countArgs, strOptionName);
@@ -336,7 +336,7 @@ int main(int argc, char* argv[])
 		printf("\n");
 	}
 		
-	myopt_FreeParser(parser);
+	vlcopt_FreeParser(parser);
 	
 	return 0;
 }

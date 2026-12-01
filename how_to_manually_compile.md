@@ -3,8 +3,8 @@ If you want to compile the library by hand without using the installation proced
 To create the static library:
 -----------------------------
 
-    gcc -c -Wall -W -O2 -pedantic myoptParser.c myoptLexer.c myoptSymtab.c
-    ar  -r -s libmyoptParser.a myoptParser.o myoptLexer.o myoptSymtab.o
+    gcc -c -Wall -W -O2 -pedantic vlcoptParser.c vlcoptLexer.c vlcoptSymtab.c
+    ar  -r -s libmyoptParser.a vlcOptionParser.o vlcoptLexer.o vlcoptSymtab.o
 
 To use the library:
 -------------------

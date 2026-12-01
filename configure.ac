@@ -2,24 +2,23 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ([2.69])
-AC_INIT(myoptParser, 1.0, vincenzo.locicero@libero.it)
+AC_INIT(vlcOptionParser, 1.0, vincenzo.locicero@libero.it)
 
 #AM_ENABLE_MULTILIB(, ..)
  
 AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_MACRO_DIR([m4])
 AM_INIT_AUTOMAKE([gnu -Wall -Werror])
-LT_INIT([disable-shared])
-AC_CONFIG_SRCDIR([src/myoptSymtab.h])
+AC_CONFIG_SRCDIR([src/vlcoptSymtab.h])
 AC_CONFIG_HEADERS([config.h])
 
 AM_MAINTAINER_MODE
 
-#AM_ENABLE_MULTILIB(, ..)
-
 # Checks for programs.
 #AC_PROG_CXX
 AC_PROG_CC
+AM_PROG_AR
+LT_INIT([disable-shared])
 
 # Checks for libraries.
 

@@ -1,0 +1,18 @@
+# Build / Autotools generated artifacts
+autom4te.cache/
+*.o
+*.lo
+*.la
+*.a
+*.so
+*.so.*
+.libs/
+.deps/
+Makefile
+config.h
+config.status
+config.log
+stamp-h1
+libtool
+*.swp
+*~

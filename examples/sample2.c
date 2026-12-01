@@ -7,29 +7,29 @@
    Special thanks to Francesco Baro <e-mail: francesco.baro@libero.it >
    for code review and bug fixing.
    
-   This file use myoptParserLib.
+   This file use vlcoptParserLib.
 
-   myoptParserLib is free software: you can redistribute it and/or modify
+   vlcoptParserLib is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
    the Free Software Foundation, either version 3 of the License, or
    (at your option) any later version.
 
-   myoptParserLib is distributed in the hope that it will be useful,
+   vlcoptParserLib is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
    GNU General Public License for more details.
 
    You should have received a copy of the GNU General Public License
-   along with myoptParserLib.  If not, see <http://www.gnu.org/licenses/>.
+   along with vlcoptParserLib.  If not, see <http://www.gnu.org/licenses/>.
 */
 
 /*
-gcc -Wall -W -O2 -std=c99 sample1.c myoptParser.c myoptLexer.c myoptSymtab.c -o sample2
+gcc -Wall -W -O2 -std=c99 sample1.c vlcoptParser.c vlcoptLexer.c vlcoptSymtab.c -o sample2
 
 OR
 
-gcc -c -Wall -W -O2 -std=c99 myoptParser.c myoptLexer.c myoptSymtab.c
-ar  -r -s libmyoptParser.a myoptParser.o myoptLexer.o myoptSymtab.o
+gcc -c -Wall -W -O2 -std=c99 vlcoptParser.c vlcoptLexer.c vlcoptSymtab.c
+ar  -r -s libmyoptParser.a vlcOptionParser.o vlcoptLexer.o vlcoptSymtab.o
 gcc -Wall -W -O2 -std=c99 -L. sample2.c -lmyoptParser -o sample2
 */
 
@@ -38,11 +38,11 @@ gcc -Wall -W -O2 -std=c99 -L. sample2.c -lmyoptParser -o sample2
 #include <string.h>
 #include <stdint.h>
 
-#include "myoptParser.h"
+#include "vlcoptParser.h"
 
 int main(int argc, char* argv[])
 {
-	myopt_Parser_t parser;
+	vlcopt_Parser_t parser;
 	int x;
 	char strDescr[MAX_LEN_STR + 1];
 	int32_t idGroup;
@@ -50,27 +50,27 @@ int main(int argc, char* argv[])
 	double num;
 	bool bParse;
 		
-	parser = myopt_InitParser();
+	parser = vlcopt_InitParser();
 	if ( !parser )
 		return -1;
 		
-	/* myopt_SetLang(parser, LANG_ENGLISH); */
-	/* myopt_SetLang(parser, LANG_ITALIAN); */		
+	/* vlcopt_SetLang(parser, LANG_ENGLISH); */
+	/* vlcopt_SetLang(parser, LANG_ITALIAN); */		
 
-	idGroup = myopt_AddGroup(parser, "Gruppo 0", true, true);
+	idGroup = vlcopt_AddGroup(parser, "Gruppo 0", true, true);
 	
 	strcpy(strDescr, "Print this message and exit");
-	myopt_AddOption(parser, idGroup, 'h', "help", strDescr, false, MOB_OVERRIDE, 0, 0, "");	
+	vlcopt_AddOption(parser, idGroup, 'h', "help", strDescr, false, MOB_OVERRIDE, 0, 0, "");	
 
 	strcpy(strDescr, "Accumulator: print sum of positionals arguments");
-	myopt_AddOption(parser, idGroup, 'a', "accumulate", strDescr, true, MOB_OVERRIDE, 0, 0, "");
+	vlcopt_AddOption(parser, idGroup, 'a', "accumulate", strDescr, true, MOB_OVERRIDE, 0, 0, "");
 	
 	strcpy(strDescr, "Max: print the maximum of the positional arguments");	
-	myopt_AddOption(parser, idGroup, 'm', "max", strDescr, false, MOB_OVERRIDE, 0, 0, "");
+	vlcopt_AddOption(parser, idGroup, 'm', "max", strDescr, false, MOB_OVERRIDE, 0, 0, "");
 		
-	myopt_SetPositionalArgsParams(parser, "NUMS", 1, OR_MORE, "float");
+	vlcopt_SetPositionalArgsParams(parser, "NUMS", 1, OR_MORE, "float");
 		
-	bParse = myopt_ParseArray(parser, argc, argv);
+	bParse = vlcopt_ParseArray(parser, argc, argv);
 	
 	if ( parser->countInternalErrors > 0 )
 	{
@@ -79,12 +79,12 @@ int main(int argc, char* argv[])
 		return -1;
 	}		
 	
-	idOption = myopt_LookupShort(parser, 'h');
-	/* idOption = myopt_LookupLong(parser, "help"); */
+	idOption = vlcopt_LookupShort(parser, 'h');
+	/* idOption = vlcopt_LookupLong(parser, "help"); */
 	if ( idOption >= 0 && parser->arrayOptArgs[idOption].countOccurrences > 0 )
 	{
 		printf("%s\n", parser->strUsage);
-		myopt_FreeParser(parser);
+		vlcopt_FreeParser(parser);
 		return 0;
 	}	
 	
@@ -92,12 +92,12 @@ int main(int argc, char* argv[])
 	{
 		printf("%s\n", parser->strUsage);
 		printf("%s\n", parser->strErrors);
-		myopt_FreeParser(parser);
+		vlcopt_FreeParser(parser);
 		return -1;		
 	}
 	
-	idOption = myopt_LookupShort(parser, 'a');
-	/* idOption = myopt_LookupLong(parser, "accumulate"); */
+	idOption = vlcopt_LookupShort(parser, 'a');
+	/* idOption = vlcopt_LookupLong(parser, "accumulate"); */
 	if ( idOption >= 0 && parser->arrayOptArgs[idOption].countOccurrences > 0 )
 	{
 		num = 0;
@@ -106,8 +106,8 @@ int main(int argc, char* argv[])
 		printf("\nThe sum is: %f\n", num);
 	}
 	
-	idOption = myopt_LookupShort(parser, 'm');
-	/* idOption = myopt_LookupLong(parser, "max"); */
+	idOption = vlcopt_LookupShort(parser, 'm');
+	/* idOption = vlcopt_LookupLong(parser, "max"); */
 	if ( idOption >= 0 && parser->arrayOptArgs[idOption].countOccurrences > 0 )
 	{
 		num = 0;
@@ -119,7 +119,7 @@ int main(int argc, char* argv[])
 		printf("\nThe maximum is: %g\n", num);		
 	}
 		
-	myopt_FreeParser(parser);
+	vlcopt_FreeParser(parser);
 	
 	return 0;
 }
